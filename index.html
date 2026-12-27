@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Automation Toolkit — Shorts Planner</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f0f12;color:#f2f2f2}main{max-width:780px;margin:auto;padding:24px}h1{color:#ff4e45}.card{background:#1b1b21;border:1px solid #333;border-radius:16px;padding:20px;margin:16px 0}label{display:block;margin:12px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:1rem;box-sizing:border-box}button{background:#ff0033;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:1.05rem;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#2a2a33}pre{white-space:pre-wrap;background:#111;padding:16px;border-radius:12px;line-height:1.5}small{color:#aaa}</style></head>
+<body><main><h1>▶️ YouTube Automation Toolkit</h1>
+<p>Turn one idea into a ready-to-film Short: hook, 45-second script, captions, title, description, hashtags and upload checklist. Runs 100% in your browser — no sign-up, no API key, no tracking.</p>
+<div class="card">
+<label>Topic</label><input id="topic" value="Why gold prices move">
+<label>Niche</label><select id="niche"><option>Finance</option><option>History</option><option>Science</option><option>Tech</option><option>Animals</option><option>Motivation</option></select>
+<label>Style</label><select id="style"><option>Explainer</option><option>Story</option><option>List / Top 3</option><option>Myth vs Fact</option></select>
+<label>Call to action</label><input id="cta" value="Follow for one clear idea every day">
+<button onclick="gen()">Generate plan</button><button class="alt" onclick="copyOut()">Copy</button><button class="alt" onclick="dl()">Download .txt</button>
+</div><div class="card"><pre id="out">Press Generate plan…</pre></div>
+<p><small>Safe automation: this plans your own original content. It does not scrape, re-upload others' videos, fake engagement, or auto-post spam — all against YouTube policy.</small></p></main>
+<script>
+const hooks={Explainer:t=>`Most people get ${t} completely wrong — here is the simple truth.`,Story:t=>`This is the untold story behind ${t}.`, "List / Top 3":t=>`3 things about ${t} nobody tells you.`, "Myth vs Fact":t=>`Myth: ${t} is simple. Fact: it is not.`};
+function gen(){const t=document.getElementById('topic').value.trim()||'your topic',n=document.getElementById('niche').value,s=document.getElementById('style').value,c=document.getElementById('cta').value;
+const tags=['#shorts','#'+n.toLowerCase(),'#learnontiktok','#explained','#viral'].join(' ');
+const out=`TITLE\n${t} — Explained in 45 Seconds\n\nHOOK (0-3s)\n${hooks[s](t)}\n\nSCRIPT (~110 words = ~45s)\n[0-3s] ${hooks[s](t)}\n[3-15s] First, the key idea: break ${t} into one simple cause and one clear effect. Show it, don't just say it.\n[15-30s] Second, the proof: one number, one example, one visual on screen. Big captions, one idea per line.\n[30-42s] Third, what it means for you today — the practical takeaway viewers can use.\n[42-45s] ${c}.\n\nCAPTIONS\nOne idea per line • max 2 lines • highlight key words in yellow\n\nDESCRIPTION\n${t}, explained simply in 45 seconds. New ${n.toLowerCase()} Short every day.\n${tags}\n\nUPLOAD CHECKLIST\n☐ Vertical 1080x1920, hook in first 3 seconds\n☐ Captions burned in + auto-captions checked\n☐ Original voice/visuals only, music licensed\n☐ Title under 50 characters, 3-5 hashtags\n☐ Pin a question comment to start discussion\n☐ Post, then reply to first comments within 1 hour`;
+document.getElementById('out').textContent=out;}
+function copyOut(){navigator.clipboard.writeText(document.getElementById('out').textContent)}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('out').textContent],{type:'text/plain'}));a.download='youtube-short-plan.txt';a.click()}
+gen();
+</script></body></html>
